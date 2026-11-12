@@ -40,3 +40,22 @@ function attackEnemy() {
     }
 }
 
+function enemyAttack() {
+    if(paladin.health > 0) {
+    
+    paladin.health = paladin.health - goblin.attack
+
+
+        if (paladin.health < 0){
+            paladin.health = 0
+        }
+
+        heroHealthDisplay.textContent = "Paladin Health: " + paladin.health
+
+        if (paladin.health === 0){
+            battleLogDisplay.textContent = "Paladin defeated! Game Over!"
+        }
+        
+    
+    }
+}
