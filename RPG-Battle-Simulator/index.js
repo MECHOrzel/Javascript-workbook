@@ -22,9 +22,11 @@ const healButton = document.querySelector("#healButton")
 const resetButton = document.querySelector("#resetButton")
 
 attackButton.addEventListener("click", attackEnemy)
+healButton.addEventListener("click", healHero)
+resetButton.addEventListener("click", resetBattle)
 
 function attackEnemy() {
-    if (goblin.health > 0) {
+    if (goblin.health > 0 && paladin.health > 0) {
         goblin.health = goblin.health - paladin.attack
         battleLogDisplay.textContent = paladin.name + " attacks " + goblin.name + " for " + paladin.attack + " damage!"
 
@@ -34,9 +36,11 @@ function attackEnemy() {
 
         if (goblin.health === 0){
             battleLogDisplay.textContent = "Goblin defeated! Victory!"
+        } else {
+            enemyAttack()
         }
 
-        enemyHealthDisplay.textContent = "Goblin Health: " + goblin.health
+       updateHealth(goblin, enemyHealthDisplay)
     }
 }
 
@@ -50,7 +54,7 @@ function enemyAttack() {
             paladin.health = 0
         }
 
-        heroHealthDisplay.textContent = "Paladin Health: " + paladin.health
+        updateHealth(paladin, heroHealthDisplay)
 
         if (paladin.health === 0){
             battleLogDisplay.textContent = "Paladin defeated! Game Over!"
@@ -58,4 +62,30 @@ function enemyAttack() {
         
     
     }
+}
+
+function healHero() {
+    if (paladin.health > 0 && paladin.health < paladin.maxHealth && goblin.health > 0){
+        paladin.health = paladin.health + 20
+        if(paladin.health > paladin.maxHealth){
+            paladin.health = paladin.maxHealth
+        }
+         updateHealth(paladin, heroHealthDisplay)
+         battleLogDisplay.textContent = paladin.name + " heals! " + goblin.name + " retaliates for " + goblin.attack + " damage!"
+         enemyAttack()
+    }
+}
+
+function resetBattle(){
+    paladin.health = paladin.maxHealth
+    goblin.health = goblin.maxHealth
+
+    updateHealth(paladin, heroHealthDisplay)
+    updateHealth(goblin, enemyHealthDisplay)
+
+    battleLogDisplay.textContent = "A wild " + goblin.name + " appears!"
+}
+
+function updateHealth(character, display) {
+    display.textContent = character.name + " Health: " + character.health
 }
